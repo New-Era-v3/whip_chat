@@ -342,15 +342,17 @@ AddEventHandler('playerDropped', function() _fallbackBucket[source] = nil end)
 
 --- A /command nothing handled is echoed as chat, as stock does, so a typo is visible. Rate-limited,
 --- length-capped and logged like typed chat.
-AddEventHandler('__cfx_internal:commandFallback', function(command)
-    local src = source
-    CancelEvent()
-    if src ~= 0 and not fallbackAllowed(src) then return end
-    local text = cleanLine('/' .. tostring(command):sub(1, MAX_MESSAGE_LEN))
-    if not text then return end
-    routeMessage(src, text, nil, src == 0)
-end)
-
+-- AddEventHandler('__cfx_internal:commandFallback', function(command)
+--     local src = source
+--     CancelEvent()
+--     if src ~= 0 and not fallbackAllowed(src) then return end
+--     local text = cleanLine('/' .. tostring(command):sub(1, MAX_MESSAGE_LEN))
+--     if not text then return end
+--     routeMessage(src, text, nil, src == 0)
+-- end)
+    AddEventHandler('__cfx_internal:commandFallback', function()
+        CancelEvent()
+    end)
 -- ============================================
 -- Command suggestions
 -- ============================================
